@@ -11,10 +11,31 @@
  */
 export type ColorDepth = 0 | 4 | 8 | 24
 
+/**
+ * Where detection runs: a Node `process.platform` value, `'browser'`, or
+ * `'unknown'`. Declared here rather than as `NodeJS.Platform` so browser
+ * consumers need no Node types. detect.ts assigns `process.platform` to it, so
+ * typecheck fails if Node adds a platform this list lacks.
+ */
+export type Platform =
+  | 'aix'
+  | 'android'
+  | 'cygwin'
+  | 'darwin'
+  | 'freebsd'
+  | 'haiku'
+  | 'linux'
+  | 'netbsd'
+  | 'openbsd'
+  | 'sunos'
+  | 'win32'
+  | 'browser'
+  | 'unknown'
+
 export interface DetectEnv {
   readonly env?: Readonly<Record<string, string | undefined>>
   readonly isTTY?: boolean
-  readonly platform?: NodeJS.Platform | 'browser' | 'unknown'
+  readonly platform?: Platform
 }
 
 export interface Capabilities {

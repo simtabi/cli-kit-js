@@ -124,7 +124,7 @@ export interface DetectEnv {
     // (undocumented)
     readonly isTTY?: boolean;
     // (undocumented)
-    readonly platform?: NodeJS.Platform | 'browser' | 'unknown';
+    readonly platform?: Platform;
 }
 
 // @public
@@ -132,6 +132,9 @@ export function detectHyperlinks(opts?: DetectEnv): boolean;
 
 // @public
 export function detectUnicode(opts?: DetectEnv): boolean;
+
+// @public
+export type Platform = 'aix' | 'android' | 'cygwin' | 'darwin' | 'freebsd' | 'haiku' | 'linux' | 'netbsd' | 'openbsd' | 'sunos' | 'win32' | 'browser' | 'unknown';
 
 // @public
 export function sanitize(input: string): string;

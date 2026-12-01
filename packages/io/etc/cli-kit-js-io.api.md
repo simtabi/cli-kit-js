@@ -6,6 +6,8 @@
 
 import { Capabilities } from '@simtabi/cli-kit-js-ansi';
 import { ColorDepth } from '@simtabi/cli-kit-js-ansi';
+import { ReadStream } from 'node:tty';
+import { WriteStream } from 'node:tty';
 
 // @public
 export function createNodeStdio(opts?: NodeStdioAdapterOptions): IOAdapter;
@@ -118,9 +120,9 @@ export interface MemoryAdapterOptions {
 
 // @public
 export interface NodeStdioAdapterOptions {
-    readonly stderr?: NodeJS.WriteStream;
-    readonly stdin?: NodeJS.ReadStream;
-    readonly stdout?: NodeJS.WriteStream;
+    readonly stderr?: WriteStream;
+    readonly stdin?: ReadStream;
+    readonly stdout?: WriteStream;
 }
 
 // @public
@@ -145,7 +147,14 @@ export class SignalController {
 // @public
 export interface SignalControllerOptions {
     readonly shutdownTimeoutMs?: number;
-    readonly target?: NodeJS.Process;
+    readonly target?: SignalTarget;
+}
+
+// @public
+export interface SignalTarget {
+    exit(code?: number): void;
+    off(event: 'SIGINT', listener: (...args: unknown[]) => void): unknown;
+    on(event: 'SIGINT', listener: (...args: unknown[]) => void): unknown;
 }
 
 // @public (undocumented)
@@ -159,8 +168,8 @@ export class TerminalGuard {
 
 // @public
 export interface TerminalGuardOptions {
-    readonly stdin?: NodeJS.ReadStream;
-    readonly stdout?: NodeJS.WriteStream;
+    readonly stdin?: ReadStream;
+    readonly stdout?: WriteStream;
 }
 
 // (No @packageDocumentation comment for this package)

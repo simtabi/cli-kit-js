@@ -17,20 +17,22 @@
  * Idempotent; safe to call `restore()` multiple times.
  */
 
+import type { ReadStream, WriteStream } from 'node:tty'
+
 const RESTORE_SEQ = '\x1b[?25h\x1b[?1049l\x1b[0m'
 
 export interface TerminalGuardOptions {
   /** Override stdout for tests. */
-  readonly stdout?: NodeJS.WriteStream
+  readonly stdout?: WriteStream
   /** Override stdin for tests. */
-  readonly stdin?: NodeJS.ReadStream
+  readonly stdin?: ReadStream
 }
 
 export class TerminalGuard {
   #installed = false
   #originalRawMode = false
-  #stdout: NodeJS.WriteStream
-  #stdin: NodeJS.ReadStream
+  #stdout: WriteStream
+  #stdin: ReadStream
   readonly #handlers: Array<{
     readonly event: string
     readonly fn: (...args: unknown[]) => void

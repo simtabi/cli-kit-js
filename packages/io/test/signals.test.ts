@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SignalController } from '../src/index'
+import { SignalController, type SignalTarget } from '../src/index'
 
 /**
  * We use a fake `process` (an EventEmitter with `exit`) so the test never
@@ -14,7 +14,7 @@ function fakeProcess() {
   ee.exit = (code: number) => {
     exits.push(code)
   }
-  return { proc: ee as unknown as NodeJS.Process, exits }
+  return { proc: ee as unknown as SignalTarget, exits }
 }
 
 afterEach(() => {

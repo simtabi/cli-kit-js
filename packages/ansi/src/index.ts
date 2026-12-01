@@ -22,4 +22,5 @@ export type {
   ColorFn,
   Colors,
   DetectEnv,
+  Platform,
 } from './types'

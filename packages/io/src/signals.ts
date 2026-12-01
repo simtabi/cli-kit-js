@@ -11,11 +11,26 @@
  * `SignalController` is single-use; instantiate one per `run()` invocation.
  */
 
+/**
+ * The part of `process` a SignalController uses. `process` satisfies it, and
+ * so does a test double. Declared here rather than as `NodeJS.Process` so the
+ * public types name no global namespace.
+ */
+export interface SignalTarget {
+  /** Subscribe to a signal (`SIGINT`, `SIGTERM`, `SIGHUP`, `SIGPIPE`). */
+  on(event: 'SIGINT', listener: (...args: unknown[]) => void): unknown
+  /** Remove a listener added with `on`. */
+  off(event: 'SIGINT', listener: (...args: unknown[]) => void): unknown
+  /** End the process with an exit code. */
+  exit(code?: number): void
+}
+
+/** Options for {@link SignalController}. */
 export interface SignalControllerOptions {
   /** Cooperative-shutdown grace window. Default 5 000 ms. */
   readonly shutdownTimeoutMs?: number
-  /** Override for tests. */
-  readonly target?: NodeJS.Process
+  /** Override for tests. Defaults to `process`. */
+  readonly target?: SignalTarget
 }
 
 const SIGNAL_EXIT_CODES: Record<string, number> = {
@@ -26,7 +41,7 @@ const SIGNAL_EXIT_CODES: Record<string, number> = {
 
 export class SignalController {
   readonly #controller = new AbortController()
-  readonly #target: NodeJS.Process
+  readonly #target: SignalTarget
   readonly #timeoutMs: number
   readonly #installed: Array<{ event: string; fn: (...args: unknown[]) => void }> = []
   #signalCount = 0
