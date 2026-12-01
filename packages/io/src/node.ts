@@ -20,6 +20,7 @@
 
 import * as readline from 'node:readline'
 import { Readable } from 'node:stream'
+import type { ReadStream, WriteStream } from 'node:tty'
 import { type Capabilities, detectCapabilities, sanitize } from '@simtabi/cli-kit-js-ansi'
 import type { IOAdapter, KeyEvent, ResizeListener } from './types'
 
@@ -32,17 +33,17 @@ class AbortError extends Error {
 
 export interface NodeStdioAdapterOptions {
   /** Override stdout (for tests). */
-  readonly stdout?: NodeJS.WriteStream
+  readonly stdout?: WriteStream
   /** Override stderr (for tests). */
-  readonly stderr?: NodeJS.WriteStream
+  readonly stderr?: WriteStream
   /** Override stdin (for tests). */
-  readonly stdin?: NodeJS.ReadStream
+  readonly stdin?: ReadStream
 }
 
 class NodeStdioAdapter implements IOAdapter {
-  readonly #stdout: NodeJS.WriteStream
-  readonly #stderr: NodeJS.WriteStream
-  readonly #stdin: NodeJS.ReadStream
+  readonly #stdout: WriteStream
+  readonly #stderr: WriteStream
+  readonly #stdin: ReadStream
   readonly #resizeListeners = new Set<ResizeListener>()
   #resizeInstalled = false
   #lineReader: readline.Interface | null = null

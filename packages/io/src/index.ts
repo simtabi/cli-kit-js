@@ -14,7 +14,7 @@
 
 export { MemoryAdapter, type MemoryAdapterOptions } from './memory'
 export { createNodeStdio, type NodeStdioAdapterOptions } from './node'
-export { SignalController, type SignalControllerOptions } from './signals'
+export { SignalController, type SignalControllerOptions, type SignalTarget } from './signals'
 export { TerminalGuard, type TerminalGuardOptions } from './terminal-guard'
 export type { IOAdapter, KeyEvent, OutputRegion, ResizeListener } from './types'
 export {
