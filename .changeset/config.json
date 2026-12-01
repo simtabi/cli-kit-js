@@ -8,6 +8,7 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": ["docs", "@simtabi/cli-kit-js-playground", "@simtabi/cli-kit-js-examples"],
+  "format": false,
   "privatePackages": {
     "version": false,
     "tag": false
