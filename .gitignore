@@ -48,7 +48,6 @@ config/local.json
 # Generated
 *.sbom.json
 *.cdx.json
-.changeset/pre.json
 
 # Cloudflare
 .wrangler/
