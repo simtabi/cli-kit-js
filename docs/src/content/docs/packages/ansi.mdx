@@ -14,10 +14,21 @@ import { detectColorDepth, detectUnicode, detectCapabilities } from '@simtabi/cl
 
 detectColorDepth() // 0 | 4 | 8 | 24
 detectUnicode()    // true / false
-detectCapabilities() // { color, unicode, hyperlinks, stream }
+detectCapabilities() // { color, unicode, hyperlinks, cursorMoves, stream }
 ```
 
 Honors `NO_COLOR`, `FORCE_COLOR` (0/1/2/3), `CLIKIT_DETERMINISTIC`, `COLORTERM`, `TERM`, modern Windows VT support, and `isTTY`.
+
+Each detector reads the current process by default. Pass a `DetectEnv` to test a specific environment, or to detect outside Node:
+
+```ts
+import { detectCapabilities, type Platform } from '@simtabi/cli-kit-js-ansi'
+
+const platform: Platform = 'linux'
+detectCapabilities({ env: { TERM: 'xterm-256color' }, isTTY: true, platform })
+```
+
+`Platform` is a Node `process.platform` value, `'browser'` or `'unknown'`. The package declares it itself, so browser builds need no Node types.
 
 ## Styling
 

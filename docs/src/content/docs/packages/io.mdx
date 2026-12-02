@@ -55,3 +55,13 @@ import { SignalController, TerminalGuard } from '@simtabi/cli-kit-js-io'
 ```
 
 Used internally by [`core`'s `run()`](/packages/core/). Maps SIGINT/SIGTERM/SIGHUP to one `AbortSignal` with a 5 s cooperative shutdown window; SIGPIPE → graceful `exit(0)`. `TerminalGuard` restores cursor / cooked-mode / SGR on every exit path including uncaught exceptions.
+
+`SignalController` listens on `process` by default. To test it without raising real signals, pass a `target`: any `SignalTarget`, the `on` / `off` / `exit` subset of `process` it uses.
+
+```ts
+import { EventEmitter } from 'node:events'
+import { SignalController, type SignalTarget } from '@simtabi/cli-kit-js-io'
+
+const fake = Object.assign(new EventEmitter(), { exit: (code?: number) => {} }) as unknown as SignalTarget
+const signals = new SignalController({ target: fake, shutdownTimeoutMs: 1000 })
+```
