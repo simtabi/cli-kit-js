@@ -1,10 +1,12 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+  # Post-merge check on main: nothing re-runs after a merge, so a weekly run catches drift.
+  schedule:
+    - cron: "17 6 * * 1"
 
 # Cancel in-flight runs of the same workflow on the same ref.
 concurrency:

@@ -23,9 +23,9 @@ Conventional Commits in the commit message body, semver in the changeset. The CI
 ## Cutting a release
 
 1. **Merge to `main`.** All PRs land normally.
-2. **Changesets opens a "Version Packages" PR** automatically. It bumps versions, rewrites `CHANGELOG.md` files, and updates internal `workspace:*` deps to the new versions.
+2. **Changesets opens a "Version Packages" PR** at the release train's Friday cut (`release.yml`'s schedule, 18:07 ET, or run it by hand from the Actions tab). It bumps versions, rewrites `CHANGELOG.md` files, and updates internal `workspace:*` deps to the new versions.
 3. **Walk [`SECURITY-CHECKLIST.md`](./SECURITY-CHECKLIST.md).** Do not merge the Version Packages PR until every item is green.
-4. **Merge the Version Packages PR.** `release.yml` triggers:
+4. **Merge the Version Packages PR.** Nothing publishes on the merge itself: `release.yml` has no push trigger. Its Tuesday run (10:17 ET), or a manual run, finds no pending changesets and publishes:
    - `pnpm install` (the repo tracks no lockfile)
    - `pnpm build`
    - `pnpm test`
