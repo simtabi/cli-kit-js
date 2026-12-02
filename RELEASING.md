@@ -33,6 +33,7 @@ Conventional Commits in the commit message body, semver in the changeset. The CI
    - Each package is published to npm with an OIDC-backed provenance attestation visible on the package page.
    - A GitHub Release is created with the changelog excerpt.
 5. **`sbom.yml`** fires on the release event, generates a CycloneDX SBOM, and attaches it to the GitHub Release.
+   The docs site and playground (`deploy-docs.yml`) republish at 10:47 ET the same Tuesday, so they document the release; run that workflow by hand to publish sooner.
 6. **Tag manually** if you want a signed `vX.Y.Z` tag on the commit:
 
    ```bash
