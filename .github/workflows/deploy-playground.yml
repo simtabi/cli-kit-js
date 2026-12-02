@@ -7,13 +7,6 @@ on:
       - 'apps/playground/**'
       - 'packages/**/src/**'
       - '.github/workflows/deploy-playground.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'apps/playground/**'
-      - 'packages/**/src/**'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/deploy-playground.yml'
   workflow_dispatch:
 
 concurrency:

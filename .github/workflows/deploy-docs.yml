@@ -11,20 +11,12 @@ name: Deploy docs
 # simtabi/printcraft-js and simtabi/jetbrains-youtrack-kit both publish with actions/deploy-pages.
 # GitHub Pages needs no credential beyond the run's own token, so there is nothing left to set.
 
+# Publishes with the release train, not on every merge: the Tuesday run below follows
+# release.yml's 10:17 ET publish, so the site documents the packages just released. Pull
+# requests only build (the deploy job skips them); run it by hand to publish sooner.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'docs/**'
-      - 'apps/playground/**'
-      - 'packages/**/README.md'
-      - 'packages/**/src/**'
-      - 'THREAT-MODEL.md'
-      - 'SECURITY.md'
-      - 'SECURITY-CHECKLIST.md'
-      - 'README.md'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/deploy-docs.yml'
+  schedule:
+    - cron: "47 15 * * 2"  # Tuesday 10:47 ET, 30 minutes after the release
   pull_request:
     branches: [main]
     paths:
