@@ -26,7 +26,7 @@ Conventional Commits in the commit message body, semver in the changeset. The CI
 2. **Changesets opens a "Version Packages" PR** automatically. It bumps versions, rewrites `CHANGELOG.md` files, and updates internal `workspace:*` deps to the new versions.
 3. **Walk [`SECURITY-CHECKLIST.md`](./SECURITY-CHECKLIST.md).** Do not merge the Version Packages PR until every item is green.
 4. **Merge the Version Packages PR.** `release.yml` triggers:
-   - `pnpm install --frozen-lockfile`
+   - `pnpm install` (the repo tracks no lockfile)
    - `pnpm build`
    - `pnpm test`
    - `changesets/action publish` invokes `pnpm release`, which runs `changeset publish` with `NPM_CONFIG_PROVENANCE: "true"`.
@@ -49,19 +49,22 @@ The npm-published artefacts are exactly the contents of the `dist/` folder for e
 
 Workspace deps (`workspace:*`) are rewritten by Changesets to the matching version range at publish time. Consumers see real version pins, not the workspace protocol.
 
-## Pre-release / beta
+## Pre-release (rc first)
 
-For `next`-tag betas:
+Releases go out as release candidates first: `X.Y.Z-rc.N` under the npm `rc` dist-tag, then the final `X.Y.Z` on `latest` once the rc has been reviewed. The repo is in prerelease mode now (`.changeset/pre.json`, tag `rc`), so the Version Packages PR produces `-rc.N` versions and `changeset publish` publishes them with `--tag rc`.
 
 ```bash
-pnpm changeset pre enter next       # opens prerelease mode
+pnpm changeset pre enter rc          # open prerelease mode (writes .changeset/pre.json)
 pnpm changeset                       # add changesets normally
-pnpm changeset version               # produces 0.x.0-next.N
-# … review, merge …
-pnpm changeset pre exit              # closes prerelease mode
+pnpm changeset version               # produces X.Y.Z-rc.N
+# … review, merge; release.yml publishes under the rc tag …
+pnpm changeset pre exit              # close prerelease mode for the final release
+pnpm changeset version               # produces X.Y.Z
 ```
 
-The `release.yml` workflow's `pnpm release` step (which calls `changeset publish`) automatically handles the `--tag next` flag during prerelease mode.
+- **Commit `.changeset/pre.json`** (and `.changeset/pre/`). Changesets reads the mode from it, so a prerelease made without it is lost on the next checkout.
+- **`.changeset/config.json` sets `"format": false`.** `@changesets/format` 0.1.3 runs `pnpm exec @biomejs/biome`, which fails (the binary is `biome`), and Biome does not format Markdown anyway.
+- Check a published rc with `npm dist-tag ls @simtabi/cli-kit-js`; `latest` must not move until the final release.
 
 ## Out of band
 
