@@ -5,11 +5,11 @@ name: Reproducible build
 # embedded paths, randomised ordering) fails the job.
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * 1"
 
 concurrency:
   group: reproducible-build-${{ github.ref }}

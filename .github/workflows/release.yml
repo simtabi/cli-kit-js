@@ -1,8 +1,14 @@
 name: Release
 
+# No push trigger: CI comes last, at the weekly release train (America/New_York).
+# Each run either opens/updates the Version Packages PR (pending changesets) or
+# publishes the versions that PR merged, so the Friday cut prepares the release
+# and Tuesday's run ships it. Times are UTC for EST; they run an hour late in EDT.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "7 23 * * 5"   # Friday 18:07 ET: the cut
+    - cron: "17 15 * * 2"  # Tuesday 10:17 ET: release
 
 concurrency:
   group: release-${{ github.ref }}
