@@ -29,7 +29,7 @@ catalog:
   "@size-limit/preset-small-lib": ^14.3.0
   tsup: ^9.0.0
   turbo: ^2.11.10
-  typescript: ^7.0.2
+  typescript: ^7.1.2
   vitest: ^5.0.5
 
 # docs/ cannot take typescript 7: `astro check` is @astrojs/check, whose latest release
